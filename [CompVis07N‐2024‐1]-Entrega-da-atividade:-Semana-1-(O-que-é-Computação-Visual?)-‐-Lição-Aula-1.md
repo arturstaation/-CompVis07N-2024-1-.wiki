@@ -1,0 +1,1 @@
+Computação visual para mim é como as coisas sao representadas graficamente pelo sistema. Logo, nessa disciplina veremos melhor como é convertida uma sequencia de bytes em uma imagem e entender mais afundo como sao feita as GUIs e ate mesmo processamento de imagens, seja de imagens ou videos (que sao sequencias de imagens) e seu armazenamento. 
