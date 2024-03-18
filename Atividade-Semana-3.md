@@ -1,0 +1,15 @@
+O arquivo PNG (Portable Network Graphics) tem a seguinte estrutura: Assinatura PNG, IHDR Chunk, IDAT Chunk, PLTE Chunk, Chunk auxiliar, IEND Chunk. Esse formato é baseado em raster  e suporta compactação de dados sem perdas, de codigo aberto lançado sob a licença libpng, assim permitindo distribuicao e modificação do formato e é muito utilizdado por ter a possibilidade de transparencia.
+
+O formato PNG segue o seguinte formato: Assinatura PNG: Os primeiros oito bytes de um arquivo PNG sempre contêm os seguintes valores (decimais): {{{137 80 78 71 13 10 26 10 }}}.Cada fragmento (chunk) possui os seguintes atributos: lenght (um inteiro sem sinal de 4 bytes que fornece o número de bytes no campo de dados do bloco, podendo chegar ate a 231 bytes e aceitando o numero 0), tipo de fragmento (um código de tipo de fragmento de 4 bytes), dados do fragmento (os bytes de dados apropriados ao tipo do fragmento, se houver. Esse campo pode ter valor 0), CRC (Cyclic Redundancy Check) (de comprimento de 4 bytes calculado nos bytes anteriores no bloco, incluindo o código do tipo de bloco e os campos de dados do bloco, mas não incluindo o campo de comprimento. Está presente mesmo para blocos que não contêm dados. O pedaço IHDR deve aparecer primeiro e contem: largura(inteiros de 4 bytes, sendo 0 invalido e o maximo sendo 2 a 31a potencia),altura(inteiros de 4 bytes, sendo 0 invalido e o maximo sendo 2 a 31a potencia),profundidade de bits (podendo ter os valores: 1,2,4,8,16), tipo de cor (inteiro de um byte, representam somas dos seguintes valores: 1 (usado paleta), 2 (cor usada) e 4 (canal alfa usado). Valores válidos são 0, 2, 3, 4 e 6.), método de compressão (um inteiro de um byte que indica o método usado para comprimir os dados da imagem),método de filtro (um inteiro de um byte que indica o método de pré-processamento aplicado aos dados da imagem antes da compressão) e método de entrelaçamento (um inteiro de um byte que indica a ordem de transmissão dos dados da imagem). Já o IDAT contem os dados da imagem. Podem existir diversos pedações IDAT e caso tenha devem aparecer consecutivos. Alem dele, possui o ‘chunk’ PLTE contem entradas de 0 a 255 para as cores: vermelho, azul e verde; caso nao tenha 3 entradas retorna um erro . Outro fragmento é referente a partes auxiliares e pode conter: informações de transparencia e contem: opções de transparencia (informa se a imagem usa transparencia simples), color space information (relacionam as amostras da imagem com a intensidade de exibição desejada), textual information (informações de texto associadas a imagem), Miscellaneous information (outras informações relacionadas a imagem).Por fim, o IEND marca o final do arquivo e é vazio.
+ 
+
+Fontes
+https://docs.fileformat.com/pt/image/png/ 
+http://www.libpng.org/pub/png/spec/1.2/PNG-Structure.html 
+http://www.libpng.org/pub/png/spec/1.2/PNG-Chunks.html 
+https://kb.fileformat.app/pt/extension/png-file-info/  
+http://www.libpng.org/pub/png/ 
+
+Desafio: https://github.com/arturstaation/-CompVis07N-2024-1-/blob/main/desafio.c 
+Desafio++: Nao consegui fazer pq precisava de bibliotecas externas
+
